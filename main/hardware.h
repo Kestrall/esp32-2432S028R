@@ -30,10 +30,14 @@
 #define LCD_BACKLIGHT      (gpio_num_t) GPIO_NUM_21
 #define LCD_BACKLIGHT_LEDC_CH  (1)
 
-#define TOUCH_X_RES_MIN 0
-#define TOUCH_X_RES_MAX 240
-#define TOUCH_Y_RES_MIN 0
-#define TOUCH_Y_RES_MAX 320
+/* This vendored esp_lcd_touch_xpt2046 driver hands process_coordinates an
+ * already-scaled value (not raw 12-bit ADC) -- empirically observed range
+ * on this board is roughly X:42-199, Y:59-290. Calibrated from live data,
+ * with margin for true corners. */
+#define TOUCH_X_RES_MIN 30
+#define TOUCH_X_RES_MAX 210
+#define TOUCH_Y_RES_MIN 50
+#define TOUCH_Y_RES_MAX 300
 
 #define TOUCH_CLOCK_HZ ESP_LCD_TOUCH_SPI_CLOCK_HZ
 #define TOUCH_SPI      SPI3_HOST
@@ -43,7 +47,7 @@
 #define TOUCH_CS       (gpio_num_t) GPIO_NUM_33
 #define TOUCH_DC       (gpio_num_t) GPIO_NUM_NC
 #define TOUCH_RST      (gpio_num_t) GPIO_NUM_NC
-#define TOUCH_IRQ      (gpio_num_t) GPIO_NUM_NC /* GPIO_NUM_36, XPT driver is working better (for me) without IRQ */
+#define TOUCH_IRQ      (gpio_num_t) GPIO_NUM_36
 
 #define TOUCH_MIRROR_X (true)
 #define TOUCH_MIRROR_Y (false)
