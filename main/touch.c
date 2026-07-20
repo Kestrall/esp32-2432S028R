@@ -15,6 +15,16 @@
 
 static uint16_t map(uint16_t n, uint16_t in_min, uint16_t in_max, uint16_t out_min, uint16_t out_max)
 {
+    /* n, in_min sont uint16_t : si n < in_min, (n - in_min) underflow et
+     * boucle à ~65535 au lieu d'être négatif -- le clamp ci-dessous
+     * laissait alors passer une valeur énorme, clampée à out_max au lieu
+     * de out_min (un tap au-dessus de la zone calibrée atterrissait en
+     * bas de l'écran plutôt qu'en haut). */
+    if (n <= in_min)
+        return out_min;
+    if (n >= in_max)
+        return out_max;
+
     uint16_t value = (n - in_min) * (out_max - out_min) / (in_max - in_min);
     return (value < out_min) ? out_min : ((value > out_max) ? out_max : value);
 }
